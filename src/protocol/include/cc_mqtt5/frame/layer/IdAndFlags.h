@@ -40,7 +40,7 @@ class IdAndFlags : public
         TAllMessages,
         TNextLayer,
         TExtraOpt...,
-        comms::option::ExtendingClass<IdAndFlags<TField, TMessage, TAllMessages, TNextLayer, TExtraOpt...> >
+        comms::option::def::ExtendingClass<IdAndFlags<TField, TMessage, TAllMessages, TNextLayer, TExtraOpt...> >
     >
 {
     using Base =
@@ -50,7 +50,7 @@ class IdAndFlags : public
             TAllMessages,
             TNextLayer,
             TExtraOpt...,
-            comms::option::ExtendingClass<IdAndFlags<TField, TMessage, TAllMessages, TNextLayer, TExtraOpt...> >
+            comms::option::def::ExtendingClass<IdAndFlags<TField, TMessage, TAllMessages, TNextLayer, TExtraOpt...> >
         >;
 public:
 
