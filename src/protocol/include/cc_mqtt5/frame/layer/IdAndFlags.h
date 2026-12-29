@@ -3,14 +3,11 @@
 
 #pragma once
 
-#include <cstdint>
-#include <cstddef>
-#include <type_traits>
-
-#include "comms/MsgFactory.h"
-#include "comms/protocol/MsgIdLayer.h"
 #include "comms/cast.h"
+#include "comms/frame/MsgIdLayer.h"
+#include "comms/MsgFactory.h"
 
+#include <type_traits>
 
 namespace cc_mqtt5
 {
@@ -34,7 +31,7 @@ template <
     typename TNextLayer,
     typename... TExtraOpt>
 class IdAndFlags : public
-    comms::protocol::MsgIdLayer<
+    comms::frame::MsgIdLayer<
         TField,
         TMessage,
         TAllMessages,
@@ -44,7 +41,7 @@ class IdAndFlags : public
     >
 {
     using Base =
-        comms::protocol::MsgIdLayer<
+        comms::frame::MsgIdLayer<
             TField,
             TMessage,
             TAllMessages,
